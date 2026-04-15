@@ -59,11 +59,27 @@ body {
 
 .menu-container {
     padding: 80px 15px 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 20px;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.category-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    border-left: 4px solid #ff6b6b;
+}
+
+.menu-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
 }
 
 .menu-card {
@@ -72,11 +88,25 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
 }
 
 .menu-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.combo-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #ff6b6b;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    z-index: 10;
 }
 
 .menu-card-image {
@@ -94,6 +124,12 @@ body {
     font-weight: 600;
     margin-bottom: 8px;
     color: #333;
+}
+
+.combo-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 8px;
 }
 
 .menu-card-price {
@@ -122,6 +158,90 @@ body {
 
 .add-to-cart-btn:active {
     transform: scale(0.98);
+}
+
+.add-to-cart-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* 自选套餐卡片样式 */
+.custom-combo-card {
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.custom-combo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.combo-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+.combo-section {
+    margin-bottom: 15px;
+}
+
+.combo-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.combo-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.combo-option {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 15px;
+    background-color: #f9f9f9;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.combo-option:hover {
+    border-color: #ff6b6b;
+    background-color: #fff5f5;
+}
+
+.combo-option.selected {
+    border-color: #ff6b6b;
+    background-color: #fff5f5;
+    box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+}
+
+.option-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.option-price {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.custom-combo-footer {
+    margin-top: 20px;
 }
 
 .cart-modal {
@@ -197,6 +317,44 @@ body {
     padding: 15px;
 }
 
+/* 套餐组样式 */
+.combo-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #fff5f5;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.combo-group-header:first-child {
+    margin-top: 0;
+}
+
+.combo-group-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ff6b6b;
+}
+
+.split-btn {
+    background-color: #fff;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.split-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
 .cart-item {
     display: flex;
     align-items: center;
@@ -206,6 +364,12 @@ body {
 
 .cart-item:last-child {
     border-bottom: none;
+}
+
+.combo-item {
+    padding-left: 15px;
+    border-left: 3px solid #ff6b6b;
+    margin-left: 10px;
 }
 
 .cart-item-image {
@@ -231,6 +395,14 @@ body {
     font-size: 0.95rem;
     font-weight: bold;
     color: #ff6b6b;
+}
+
+.original-price {
+    font-size: 0.8rem;
+    color: #999;
+    text-decoration: line-through;
+    margin-right: 8px;
+    font-weight: normal;
 }
 
 .cart-item-quantity {
@@ -328,12 +500,31 @@ body {
     
     .menu-container {
         padding: 70px 10px 15px;
+        gap: 15px;
+    }
+    
+    .menu-cards-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
     
     .menu-card-image {
         height: 180px;
+    }
+    
+    .custom-combo-card {
+        max-width: 100%;
+    }
+    
+    .combo-options {
+        flex-direction: column;
+    }
+    
+    .combo-option {
+        min-width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
     }
     
     .cart-content {
@@ -349,5 +540,10 @@ body {
     .cart-item-image {
         width: 70px;
         height: 70px;
+    }
+    
+    .combo-item {
+        padding-left: 10px;
+        margin-left: 5px;
     }
 }
